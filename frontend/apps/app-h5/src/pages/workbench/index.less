@@ -1,8 +1,14 @@
 .workbench {
-  min-height: 100%;
-  padding: 0 20px 100px;
+  /* 减去底栏高度，避免与 TabBar 重叠；用 flex 把 footer 放进文档流，避免 fixed 挡住点击 */
+  height: calc(100dvh - var(--jf-tab-h) - var(--jf-safe-bottom));
+  min-height: calc(100vh - var(--jf-tab-h) - var(--jf-safe-bottom));
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
   position: relative;
   background: #111111;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .toolbar {
@@ -91,8 +97,10 @@
 }
 
 .bodyScroll {
-  max-height: calc(100vh - 220px);
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 16px;
 }
 
@@ -127,12 +135,6 @@
   border: 1px solid #303034;
   border-radius: 14px;
   color: inherit;
-}
-
-.glassCardOn,
-.optCardOn,
-.iceCardOn {
-  border-color: #f34b2f;
 }
 
 .glassImg {
@@ -209,6 +211,11 @@
   color: inherit;
 }
 
+.optCardOn {
+  border: 1px solid #f34b2f;
+  background: #2a1814;
+}
+
 .optCn {
   font-size: 14px;
   font-weight: 600;
@@ -236,6 +243,15 @@
   border: 1px solid #303034;
   border-radius: 14px;
   color: inherit;
+}
+
+.iceCardOn {
+  border: 1px solid #f34b2f;
+  background: #2a1814;
+}
+
+.glassCardOn {
+  border: 1px solid #f34b2f;
 }
 
 .feeling {
@@ -294,17 +310,16 @@
 }
 
 .footer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--jf-tab-h) + var(--jf-safe-bottom));
+  flex-shrink: 0;
+  margin: 0 -20px;
   padding: 10px 20px;
   background: #111111;
   border-top: 1px solid #303034;
   display: flex;
   flex-direction: row;
   gap: 8px;
-  z-index: 40;
+  position: relative;
+  z-index: 2;
 }
 
 .back {

@@ -24,6 +24,7 @@ export default defineConfig({
   model: {},
   initialState: {},
   request: false,
+  // 关掉 Pro 布局；页面外壳只用 src/layouts/index.tsx（避免 routes 再包一层导致双 TabBar）
   layout: false,
   locale: false,
   monorepoRedirect: {},
@@ -44,24 +45,18 @@ export default defineConfig({
       changeOrigin: true,
     },
   },
-  // 约定式路由；非 tab 页在 layout 里隐藏底栏
+  // 约定由 src/layouts/index.tsx 作为全局布局；auth 关闭布局
   routes: [
-    {
-      path: '/',
-      component: '@/layouts/index',
-      routes: [
-        { path: '/', redirect: '/home' },
-        { path: '/home', component: '@/pages/home' },
-        { path: '/workbench', component: '@/pages/workbench' },
-        { path: '/cabinet', component: '@/pages/cabinet' },
-        { path: '/profile', component: '@/pages/profile' },
-        { path: '/auth', component: '@/pages/auth', layout: false },
-        { path: '/chat', component: '@/pages/chat' },
-        { path: '/customs', component: '@/pages/customs' },
-        { path: '/menus', component: '@/pages/menus' },
-        { path: '/recipe-detail', component: '@/pages/recipe-detail' },
-      ],
-    },
+    { path: '/', redirect: '/home' },
+    { path: '/home', component: '@/pages/home' },
+    { path: '/workbench', component: '@/pages/workbench' },
+    { path: '/cabinet', component: '@/pages/cabinet' },
+    { path: '/profile', component: '@/pages/profile' },
+    { path: '/auth', component: '@/pages/auth', layout: false },
+    { path: '/chat', component: '@/pages/chat' },
+    { path: '/customs', component: '@/pages/customs' },
+    { path: '/menus', component: '@/pages/menus' },
+    { path: '/recipe-detail', component: '@/pages/recipe-detail' },
   ],
   esbuildMinifyIIFE: true,
 });

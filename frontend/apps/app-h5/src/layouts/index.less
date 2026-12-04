@@ -9,6 +9,14 @@
   padding-bottom: calc(var(--jf-tab-h) + var(--jf-safe-bottom) + 8px);
 }
 
+/* 自管视口高度的页面（如工作台）不再叠加底栏 padding，避免把 footer 顶出可视区后挡点击 */
+.withTab .content:has([data-fullpage='true']) {
+  padding-bottom: 0;
+  height: calc(100dvh - var(--jf-tab-h) - var(--jf-safe-bottom));
+  min-height: calc(100vh - var(--jf-tab-h) - var(--jf-safe-bottom));
+  overflow: hidden;
+}
+
 .content {
   min-height: 100%;
 }

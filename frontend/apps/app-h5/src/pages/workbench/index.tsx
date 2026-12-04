@@ -352,7 +352,7 @@ export default function WorkbenchPage() {
 
   if (booting) {
     return (
-      <div className={styles.workbench}>
+      <div className={styles.workbench} data-fullpage="true">
         <div className="loader">正在打开调配台…</div>
       </div>
     );
@@ -361,7 +361,7 @@ export default function WorkbenchPage() {
   const pickerCount = Object.keys(pickerDraft).length;
 
   return (
-    <div className={styles.workbench}>
+    <div className={styles.workbench} data-fullpage="true">
       <div className={`row-between ${styles.toolbar}`}>
         <span />
         <button type="button" className={styles.reset} onClick={() => void onReset()}>
@@ -477,8 +477,11 @@ export default function WorkbenchPage() {
                 className={`${styles.optCard} ${
                   session?.method === m.code ? styles.optCardOn : ''
                 }`}
-                disabled={busy}
-                onClick={() => void patch({ method: m.code })}
+                onClick={() => {
+                  if (!session) return;
+                  setSession({ ...session, method: m.code });
+                  void patch({ method: m.code });
+                }}
               >
                 <div className={styles.optCn}>{m.name}</div>
                 {m.nameEn ? <div className={`muted ${styles.optEn}`}>({m.nameEn})</div> : null}
@@ -495,8 +498,11 @@ export default function WorkbenchPage() {
                 className={`${styles.iceCard} ${
                   session?.iceType === m.code ? styles.iceCardOn : ''
                 }`}
-                disabled={busy}
-                onClick={() => void patch({ iceType: m.code })}
+                onClick={() => {
+                  if (!session) return;
+                  setSession({ ...session, iceType: m.code });
+                  void patch({ iceType: m.code });
+                }}
               >
                 {m.name}
               </button>
