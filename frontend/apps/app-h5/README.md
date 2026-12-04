@@ -51,7 +51,7 @@ docker build -f apps/app-h5/Dockerfile -t cocktail-h5 .
 docker compose -f docker-compose.deploy.yml up -d --build app-h5
 ```
 
-容器默认监听 `80`（compose 映射 `3000:80`）。可通过环境变量改上游：
+容器默认监听 `80`（compose 映射 `3000:80`）。官方 Nginx entrypoint 会在启动时做 `envsubst`。可通过环境变量改上游：
 
 | 变量 | 默认 | 说明 |
 |------|------|------|
