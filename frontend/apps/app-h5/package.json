@@ -1,0 +1,25 @@
+{
+  "name": "@cocktail/app-h5",
+  "version": "0.1.0",
+  "private": true,
+  "description": "酒方 Web H5（Umi Max，对齐 app-mp）",
+  "scripts": {
+    "dev": "node --max-old-space-size=8192 ../../node_modules/@umijs/max/bin/max.js dev",
+    "build": "max build",
+    "preview": "max preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cocktail/shared": "workspace:*",
+    "@umijs/max": "^4.4.11",
+    "antd-mobile": "^5.39.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-redux": "^9.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "~5.6.3"
+  }
+}

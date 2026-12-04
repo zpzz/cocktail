@@ -1,0 +1,46 @@
+.header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 12px 8px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #111111;
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+}
+
+.right {
+  justify-content: flex-end;
+}
+
+.back {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #f5f5f5;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #f5f5f5;
+}
+
+.spacer {
+  width: 32px;
+  height: 32px;
+}

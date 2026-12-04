@@ -3,6 +3,9 @@ packages:
   - 'packages/*'
 
 allowBuilds:
+  core-js: true
+  core-js-pure: true
+  es5-ext: true
   esbuild: true
 
 # React Native 生态对 isolated node_modules 仍有个别库不兼容，MVP 用 hoisted。

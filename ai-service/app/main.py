@@ -30,9 +30,12 @@ templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # 启动时建表、确保 MinIO bucket 存在
+    # 启动时建表；MinIO 不可用时不阻断 AI API（媒体上传会失败）
     init_db()
-    ensure_bucket()
+    try:
+        ensure_bucket()
+    except Exception as exc:  # noqa: BLE001
+        print(f"[warn] MinIO unavailable, skip ensure_bucket: {exc}")
     yield
 
 

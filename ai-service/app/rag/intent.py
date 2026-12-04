@@ -130,9 +130,10 @@ def parse_want_count(query: str, intent: str = "library") -> int:
 
 
 def _rule_slots(query: str, messages: list[BaseMessage]) -> dict[str, str]:
-    blob = f"{query} {' '.join(
+    history = " ".join(
         m.content for m in messages if isinstance(m, HumanMessage) and isinstance(m.content, str)
-    )}"
+    )
+    blob = f"{query} {history}"
     lower = blob.lower()
     query_lower = query.lower()
     return {

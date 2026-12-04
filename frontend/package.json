@@ -10,9 +10,9 @@
     "app:web": "pnpm --filter @cocktail/app-rn web",
     "mp": "node ./apps/app-mp/scripts/build.mjs --watch",
     "mp:build": "node ./apps/app-mp/scripts/build.mjs",
-    "mp:build:prod": "node ./apps/app-mp/scripts/build.mjs --prod"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": ["esbuild"]
+    "mp:build:prod": "node ./apps/app-mp/scripts/build.mjs --prod",
+    "h5": "pnpm --filter @cocktail/app-h5 dev",
+    "h5:build": "pnpm --filter @cocktail/app-h5 build",
+    "h5:preview": "pnpm --filter @cocktail/app-h5 preview"
   }
 }

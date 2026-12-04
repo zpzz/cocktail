@@ -67,7 +67,7 @@ def ensure_bucket() -> None:
     client = minio_client()
     if not client.bucket_exists(MINIO_BUCKET):
         client.make_bucket(MINIO_BUCKET)
-    # 允许页面 <img> 直接访问，无需登录
+    # 允许页面 <img> 直接访问，无需登录（S3Mock 等兼容实现可能不支持策略，忽略失败）
     policy = {
         "Version": "2012-10-17",
         "Statement": [
@@ -79,7 +79,10 @@ def ensure_bucket() -> None:
             }
         ],
     }
-    client.set_bucket_policy(MINIO_BUCKET, json.dumps(policy))
+    try:
+        client.set_bucket_policy(MINIO_BUCKET, json.dumps(policy))
+    except S3Error:
+        pass
 
 
 def upload_bytes(object_key: str, data: bytes, content_type: str) -> str:

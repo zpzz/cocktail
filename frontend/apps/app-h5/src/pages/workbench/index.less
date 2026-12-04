@@ -1,0 +1,488 @@
+.workbench {
+  min-height: 100%;
+  padding: 0 20px 100px;
+  position: relative;
+  background: #111111;
+}
+
+.toolbar {
+  margin-bottom: 4px;
+  min-height: 24px;
+}
+
+.reset {
+  color: #a0a0aa;
+  font-size: 14px;
+  padding: 4px 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.steps {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.stepItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.stepLine {
+  position: absolute;
+  top: 13px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: #303034;
+  z-index: 0;
+}
+
+.stepLineOn {
+  background: #f34b2f;
+}
+
+.stepDot {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  border: 2px solid #303034;
+  background: #1b1b1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.stepDotOn {
+  border-color: #f34b2f;
+  background: #f34b2f;
+}
+
+.stepDotText {
+  color: #a0a0aa;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stepDotTextOn {
+  color: #f5f5f5;
+}
+
+.stepLabel {
+  margin-top: 6px;
+  color: #a0a0aa;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.stepLabelOn {
+  color: #f34b2f;
+}
+
+.bodyScroll {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  padding-bottom: 16px;
+}
+
+.stepHeading {
+  color: #f5f5f5;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.link {
+  color: #f34b2f;
+  font-size: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.glassGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.glassCard {
+  width: calc(50% - 5px);
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  background: #1b1b1f;
+  border: 1px solid #303034;
+  border-radius: 14px;
+  color: inherit;
+}
+
+.glassCardOn,
+.optCardOn,
+.iceCardOn {
+  border-color: #f34b2f;
+}
+
+.glassImg {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  object-fit: contain;
+  display: block;
+}
+
+.glassName {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.glassCap {
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.ingCard {
+  margin-bottom: 8px;
+  padding: 10px;
+  align-items: center;
+}
+
+.ingThumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #111111;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.ingThumbEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a0a0aa;
+  font-size: 18px;
+}
+
+.ingName {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.del {
+  color: #e07070;
+  font-size: 13px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.optScroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  padding-bottom: 4px;
+}
+
+.optCard {
+  flex: 0 0 100px;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  background: #1b1b1f;
+  border: 1px solid #303034;
+  border-radius: 14px;
+  color: inherit;
+}
+
+.optCn {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.optEn {
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.iceGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.iceCard {
+  width: calc(33.33% - 6px);
+  text-align: center;
+  padding: 12px 6px;
+  font-size: 13px;
+  cursor: pointer;
+  background: #1b1b1f;
+  border: 1px solid #303034;
+  border-radius: 14px;
+  color: inherit;
+}
+
+.feeling {
+  margin-top: 4px;
+}
+
+.analyze {
+  margin-top: 4px;
+}
+
+.analyzeTitle {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.analyzeStatus {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ok {
+  color: #f34b2f;
+}
+
+.warn {
+  color: #e07070;
+}
+
+.analyzeDesc {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.barRow {
+  margin-top: 10px;
+}
+
+.barTrack {
+  margin-top: 5px;
+  height: 6px;
+  border-radius: 999px;
+  background: #303034;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: #f34b2f;
+}
+
+.suggest {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--jf-tab-h) + var(--jf-safe-bottom));
+  padding: 10px 20px;
+  background: #111111;
+  border-top: 1px solid #303034;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  z-index: 40;
+}
+
+.back {
+  flex: 0 0 100px;
+}
+
+.next {
+  flex: 1;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+}
+
+.modalMask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.modalPanel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 88vh;
+  background: #111111;
+  border-radius: 16px 16px 0 0;
+  padding: 16px 20px calc(16px + var(--jf-safe-bottom));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modalTitle {
+  color: #f5f5f5;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modalSub {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.close {
+  color: #a0a0aa;
+  font-size: 14px;
+  padding: 6px 10px;
+  background: #1b1b1f;
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+}
+
+.catScroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 4px 0 8px;
+  white-space: nowrap;
+}
+
+.catChip {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #1b1b1f;
+  border: 1px solid #303034;
+  color: #a0a0aa;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.catOn {
+  border-color: #f34b2f;
+  color: #f34b2f;
+}
+
+.pickerList {
+  max-height: 46vh;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.pickerGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pickerCard {
+  position: relative;
+  width: calc((100% - 16px) / 3);
+  box-sizing: border-box;
+  padding: 6px;
+  border-radius: 10px;
+  background: #1b1b1f;
+  border: 1px solid #303034;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pickerCardOn {
+  border-color: #f34b2f;
+  background: #2a1814;
+}
+
+.pickerThumb {
+  width: 100%;
+  height: 70px;
+  border-radius: 7px;
+  background: #111111;
+  object-fit: cover;
+  display: block;
+}
+
+.pickerThumbEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a0a0aa;
+  font-size: 20px;
+}
+
+.pickerEn {
+  margin-top: 5px;
+  color: #a0a0aa;
+  font-size: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pickerName {
+  margin-top: 2px;
+  color: #f5f5f5;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  max-height: 31px;
+  overflow: hidden;
+}
+
+.pickerMeta {
+  margin-top: 3px;
+  font-size: 9px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pickerCheck,
+.pickerAdd {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pickerCheck {
+  background: #f34b2f;
+  color: #1b1b1f;
+}
+
+.pickerAdd {
+  background: rgba(243, 75, 47, 0.16);
+  color: #f34b2f;
+  border: 1px solid rgba(243, 75, 47, 0.45);
+}

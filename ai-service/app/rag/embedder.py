@@ -78,7 +78,12 @@ def _encode_api(texts: list[str]) -> list[list[float]]:
     }
     with httpx.Client(timeout=120.0) as client:
         response = client.post(url, headers=headers, json=body)
-        response.raise_for_status()
+        if response.is_error:
+            detail = response.text.strip()
+            raise RuntimeError(
+                f"嵌入接口 HTTP {response.status_code} model={EMBEDDING_MODEL}: "
+                f"{detail[:500] or response.reason_phrase}"
+            )
         payload = response.json()
     items = sorted(payload["data"], key=lambda row: row["index"])
     vectors = [row["embedding"] for row in items]

@@ -1,0 +1,39 @@
+.tabBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  height: calc(var(--jf-tab-h) + var(--jf-safe-bottom));
+  padding-bottom: var(--jf-safe-bottom);
+  background: #1b1b1f;
+  border-top: 1px solid #000;
+}
+
+.item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: none;
+  background: transparent;
+  color: #a0a0aa;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.active {
+  color: #f34b2f;
+}

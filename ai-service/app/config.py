@@ -48,7 +48,7 @@ MINIO_PUBLIC_BASE = os.getenv(
 
 # 向量：api=千问等 OpenAI 兼容 /embeddings；local=本机 SentenceTransformers
 EMBEDDING_PROVIDER = os.getenv("EMBEDDING_PROVIDER", "api")
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "qwen3.7-text-embedding-flash")
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-v3")
 EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", "1024"))
 EMBEDDING_BASE_URL = os.getenv(
     "EMBEDDING_BASE_URL",
