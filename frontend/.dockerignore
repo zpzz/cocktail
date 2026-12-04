@@ -1,0 +1,20 @@
+**/node_modules
+**/dist
+**/.umi
+**/.umi-production
+**/.umi-test
+**/.turbo
+**/.expo
+**/coverage
+**/*.log
+**/.DS_Store
+
+# 无关前端应用（减小构建上下文）
+apps/app-rn
+apps/app-mp
+design
+
+.git
+.gitignore
+**/*.md
+!apps/app-h5/README.md

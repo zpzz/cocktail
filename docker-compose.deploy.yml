@@ -1,4 +1,4 @@
-# 仅部署应用：ai-service + java-service
+# 仅部署应用：ai-service + java-service + app-h5
 # Postgres / MinIO 不在此文件编排，需事先启动（同仓库：docker compose up -d）
 #
 # 用法：
@@ -62,6 +62,23 @@ services:
     volumes:
       - java_avatars:/app/data/avatars
     depends_on:
+      - ai-service
+    networks:
+      - infra
+
+  app-h5:
+    build:
+      context: ./frontend
+      dockerfile: apps/app-h5/Dockerfile
+    container_name: cocktails-h5
+    restart: unless-stopped
+    environment:
+      H5_API_UPSTREAM: java-service:8080
+      H5_MEDIA_UPSTREAM: ai-service:8000
+    ports:
+      - "3000:80"
+    depends_on:
+      - java-service
       - ai-service
     networks:
       - infra
