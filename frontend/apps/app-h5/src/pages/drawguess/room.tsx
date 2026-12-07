@@ -65,6 +65,8 @@ export default function DrawGuessRoomPage() {
   const cssSizeRef = useRef({ w: 1, h: 1 });
   const joinArgsRef = useRef({ mode, roomParam, nickname });
   joinArgsRef.current = { mode, roomParam, nickname };
+  /** 已入房后的房间号：重连时一律 join，避免 URL 仍是 mode=create 时反复开新房 */
+  const roomCodeRef = useRef(roomParam);
 
   const [roomCode, setRoomCode] = useState(roomParam);
   const [phase, setPhase] = useState<'lobby' | 'drawing'>('lobby');
@@ -143,8 +145,45 @@ export default function DrawGuessRoomPage() {
     let cancelled = false;
     let ws: WebSocket | null = null;
     let errorToastAt = 0;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    let heartbeatTimer: ReturnType<typeof setInterval> | null = null;
+    let intentionalClose = false;
 
-    async function boot() {
+    const stopHeartbeat = () => {
+      if (heartbeatTimer) {
+        clearInterval(heartbeatTimer);
+        heartbeatTimer = null;
+      }
+    };
+
+    const startHeartbeat = () => {
+      stopHeartbeat();
+      heartbeatTimer = setInterval(() => {
+        const sock = wsRef.current;
+        if (sock && sock.readyState === WebSocket.OPEN) {
+          try {
+            sock.send(JSON.stringify({ type: 'ping' }));
+          } catch {
+            // ignore
+          }
+        }
+      }, 25000);
+    };
+
+    const enterRoom = (sock: WebSocket) => {
+      const { mode: joinMode, roomParam: joinRoom, nickname: joinName } = joinArgsRef.current;
+      const known = roomCodeRef.current.trim();
+      // 已有房号（含创建成功后、或 URL 带 room）→ 一律 join，避免 create 开出第二个空房
+      if (known) {
+        sock.send(JSON.stringify({ type: 'join', roomCode: known, nickname: joinName }));
+      } else if (joinMode === 'create') {
+        sock.send(JSON.stringify({ type: 'create', nickname: joinName }));
+      } else {
+        sock.send(JSON.stringify({ type: 'join', roomCode: joinRoom, nickname: joinName }));
+      }
+    };
+
+    const connect = async () => {
       const ok = await requireAuth();
       if (!ok || cancelled) return;
       const token = store.getState().auth.accessToken;
@@ -154,7 +193,6 @@ export default function DrawGuessRoomPage() {
         return;
       }
 
-      const { mode: joinMode, roomParam: joinRoom, nickname: joinName } = joinArgsRef.current;
       const url = resolveWsUrl('/ws/drawguess', { token });
       ws = new WebSocket(url);
       wsRef.current = ws;
@@ -163,11 +201,8 @@ export default function DrawGuessRoomPage() {
       ws.onopen = () => {
         if (cancelled) return;
         setConnected(true);
-        if (joinMode === 'create') {
-          ws?.send(JSON.stringify({ type: 'create', nickname: joinName }));
-        } else {
-          ws?.send(JSON.stringify({ type: 'join', roomCode: joinRoom, nickname: joinName }));
-        }
+        enterRoom(ws!);
+        startHeartbeat();
       };
 
       ws.onmessage = (ev) => {
@@ -178,9 +213,9 @@ export default function DrawGuessRoomPage() {
           return;
         }
         const type = String(msg.type || '');
+        if (type === 'pong') return;
         if (type === 'error') {
           const text = String(msg.message || '出错了');
-          // 入房前笔画类错误不刷屏
           if (text.includes('还不在房间')) return;
           const now = Date.now();
           if (now - errorToastAt > 1200) {
@@ -191,7 +226,14 @@ export default function DrawGuessRoomPage() {
         }
         if (type === 'room') {
           inRoomRef.current = true;
-          setRoomCode(String(msg.roomCode || ''));
+          const code = String(msg.roomCode || '');
+          roomCodeRef.current = code;
+          setRoomCode(code);
+          // 把地址改成 join，防止刷新/StrictMode 再走 create
+          if (code) {
+            const nick = encodeURIComponent(joinArgsRef.current.nickname || '玩家');
+            history.replace(`/drawguess/room?mode=join&room=${encodeURIComponent(code)}&nickname=${nick}`);
+          }
           setPhase(String(msg.phase) === 'drawing' ? 'drawing' : 'lobby');
           setHostId(String(msg.hostId || ''));
           setDrawerId(String(msg.drawerId || ''));
@@ -252,8 +294,13 @@ export default function DrawGuessRoomPage() {
 
       ws.onclose = () => {
         inRoomRef.current = false;
-        if (cancelled) return;
+        stopHeartbeat();
+        if (cancelled || intentionalClose) return;
         setConnected(false);
+        // 断线自动重连并 join 原房号
+        reconnectTimer = setTimeout(() => {
+          if (!cancelled) void connect();
+        }, 1200);
       };
 
       ws.onerror = () => {
@@ -261,16 +308,19 @@ export default function DrawGuessRoomPage() {
         const now = Date.now();
         if (now - errorToastAt > 2000) {
           errorToastAt = now;
-          Toast.show({ content: '连接失败，请确认后端已启动' });
+          Toast.show({ content: '连接失败，请确认后端已启动，且网关已转发 /ws/' });
         }
       };
-    }
+    };
 
-    void boot();
+    void connect();
 
     return () => {
       cancelled = true;
+      intentionalClose = true;
       inRoomRef.current = false;
+      if (reconnectTimer) clearTimeout(reconnectTimer);
+      stopHeartbeat();
       try {
         if (ws && ws.readyState === WebSocket.OPEN) {
           ws.send(JSON.stringify({ type: 'leave' }));
@@ -281,9 +331,9 @@ export default function DrawGuessRoomPage() {
       ws?.close();
       wsRef.current = null;
     };
-    // 只在进房参数变化时重连，避免重渲染把连接打断
+    // 进房页只挂载一次连接；房号变化靠 roomCodeRef + join，不要因 replace URL 拆掉连接
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, roomParam, nickname]);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;

@@ -65,6 +65,15 @@ public class DrawGuessWebSocketHandler extends TextWebSocketHandler {
             }
 
             switch (type) {
+                case "ping" -> {
+                    ObjectNode pong = mapper.createObjectNode();
+                    pong.put("type", "pong");
+                    synchronized (session) {
+                        if (session.isOpen()) {
+                            session.sendMessage(new TextMessage(mapper.writeValueAsString(pong)));
+                        }
+                    }
+                }
                 case "create" -> handleCreate(session, playerId, nickname);
                 case "join" -> handleJoin(session, playerId, nickname, text(root, "roomCode"));
                 case "start" -> withRoom(session, room -> room.start(playerId), false);

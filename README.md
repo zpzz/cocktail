@@ -531,3 +531,6 @@ pnpm app:web        # 浏览器预览（仅开发，不是产品形态）
 - [架构设计.md](架构设计.md) — 完整产品架构规划（含后续 APP / Java）
 - [AI鸡尾酒需求文档.md](AI鸡尾酒需求文档.md) — 需求原文
 
+## 更新部署
+
+- cd /opt/cocktail && docker compose -f docker-compose.deploy.yml up -d --build
