@@ -40,6 +40,11 @@ export default defineConfig({
       target: mediaTarget,
       changeOrigin: true,
     },
+    '/ws': {
+      target: apiTarget,
+      changeOrigin: true,
+      ws: true,
+    },
     '/api': {
       target: apiTarget,
       changeOrigin: true,
@@ -57,6 +62,12 @@ export default defineConfig({
     { path: '/customs', component: '@/pages/customs' },
     { path: '/menus', component: '@/pages/menus' },
     { path: '/recipe-detail', component: '@/pages/recipe-detail' },
+    { path: '/games', component: '@/pages/games' },
+    { path: '/games/turtle-soup', component: '@/pages/games/turtle-soup' },
+    { path: '/games/turtle-soup/play', component: '@/pages/games/turtle-soup/play' },
+    { path: '/games/dice', component: '@/pages/games/dice' },
+    { path: '/drawguess', component: '@/pages/drawguess' },
+    { path: '/drawguess/room', component: '@/pages/drawguess/room' },
   ],
   esbuildMinifyIIFE: true,
 });

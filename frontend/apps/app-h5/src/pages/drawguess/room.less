@@ -1,0 +1,269 @@
+.page {
+  min-height: 100%;
+  background: var(--jf-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.statusDot {
+  font-size: 12px;
+  color: var(--jf-muted);
+}
+
+.statusDot[data-on='1'] {
+  color: var(--jf-success);
+}
+
+.roomBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 16px 10px;
+}
+
+.roomCodeBtn {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border: 1px solid var(--jf-border);
+  background: var(--jf-card);
+  color: var(--jf-text);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.roomCodeBtn b {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--jf-accent);
+}
+
+.bannerActions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.primaryMini,
+.miniBtn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.primaryMini {
+  border: none;
+  background: var(--jf-primary);
+  color: #fff;
+}
+
+.miniBtn {
+  border: 1px solid var(--jf-border);
+  background: var(--jf-card);
+  color: var(--jf-text);
+}
+
+.membersCard {
+  margin: 0 16px 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--jf-card);
+  border: 1px solid var(--jf-border);
+}
+
+.membersHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.emptyMembers {
+  font-size: 13px;
+}
+
+.memberList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.memberRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--jf-bg);
+  border: 1px solid transparent;
+}
+
+.memberRow[data-self='1'] {
+  border-color: rgba(243, 75, 47, 0.35);
+}
+
+.memberRow[data-draw='1'] {
+  border-color: var(--jf-accent);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #f34b2f, #8a2a1c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.memberMeta {
+  min-width: 0;
+  flex: 1;
+}
+
+.memberName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.memberScore {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.tagMe,
+.tagHost,
+.tagDraw {
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+
+.tagMe {
+  color: var(--jf-text);
+  background: #333;
+}
+
+.tagHost {
+  color: #1b1b1f;
+  background: var(--jf-accent);
+}
+
+.tagDraw {
+  color: #fff;
+  background: var(--jf-primary);
+}
+
+.meta {
+  padding: 0 16px 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.meta b {
+  color: var(--jf-accent);
+}
+
+.boardWrap {
+  position: relative;
+  padding: 0 16px;
+}
+
+.board {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--jf-border);
+  background: #1b1b1f;
+  touch-action: none;
+  display: block;
+}
+
+.board[data-candraw='0'] {
+  cursor: not-allowed;
+}
+
+.boardHint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: var(--jf-muted);
+  font-size: 13px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.chat {
+  flex: 1;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px calc(12px + var(--jf-safe-bottom));
+}
+
+.chatList {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--jf-card);
+  border: 1px solid var(--jf-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.msg {
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
+.who {
+  color: var(--jf-accent);
+}
+
+.sys {
+  font-size: 12px;
+  color: var(--jf-muted);
+  margin-bottom: 6px;
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+}
+
+.chatInput {
+  flex: 1;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--jf-border);
+  background: var(--jf-bg);
+  color: var(--jf-text);
+  padding: 0 12px;
+  outline: none;
+}
+
+.sendBtn {
+  height: 42px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--jf-primary);
+  color: #fff;
+  font-weight: 700;
+}

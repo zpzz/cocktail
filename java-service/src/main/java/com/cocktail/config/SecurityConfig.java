@@ -76,8 +76,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/cocktail/recipes/*/enrich").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/cocktail/workbench/glasses", "/api/cocktail/workbench/options").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/cocktail/home/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/cocktail/games/turtle-soup/puzzles").permitAll()
                         // 杯型示意 / logo / 头像等静态图：未登录也可加载
                         .requestMatchers(HttpMethod.GET, "/api/cocktail/assets/**").permitAll()
+                        // 你画我猜：握手阶段自行校验 JWT（query token）
+                        .requestMatchers("/ws/drawguess", "/ws/drawguess/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex

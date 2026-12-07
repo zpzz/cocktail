@@ -15,7 +15,7 @@ public final class HomeCatalog {
             new QuickEntry("chat", "AI 问答", "鸡尾酒知识库", icon("chat"), false, "chat"),
             new QuickEntry("workbench", "调配工作台", "材料 → 配方", icon("flask"), false, "workbench"),
             new QuickEntry("cabinet", "酒柜管理", "我的酒柜", icon("wine"), false, "cabinet"),
-            new QuickEntry("more", "更多", "敬请期待", icon("grid"), true, "none")
+            new QuickEntry("more", "小游戏", "你画我猜 / 海龟汤 / 摇骰子", icon("grid"), false, "games")
     );
 
     private HomeCatalog() {

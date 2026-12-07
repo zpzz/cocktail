@@ -37,11 +37,11 @@ const FALLBACK_ENTRIES: HomeQuickEntry[] = [
   },
   {
     key: 'more',
-    title: '更多',
-    sub: '敬请期待',
+    title: '小游戏',
+    sub: '你画我猜 / 海龟汤 / 摇骰子',
     iconUrl: '/api/cocktail/assets/images/home/grid.png',
-    muted: true,
-    action: 'none',
+    muted: false,
+    action: 'games',
   },
 ];
 
@@ -111,6 +111,13 @@ export default function HomePage() {
       history.push('/workbench');
     } else if (entry.action === 'cabinet' || entry.key === 'cabinet') {
       history.push('/cabinet');
+    } else if (
+      entry.action === 'games' ||
+      entry.action === 'drawguess' ||
+      entry.key === 'more' ||
+      entry.key === 'games'
+    ) {
+      history.push('/games');
     }
   }
 

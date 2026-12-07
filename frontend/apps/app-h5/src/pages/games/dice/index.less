@@ -1,0 +1,239 @@
+.page {
+  --die: 72px;
+  --half: 36px;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(243, 75, 47, 0.18), transparent 55%),
+    var(--jf-bg);
+}
+
+.body {
+  padding: 8px 16px calc(20px + var(--jf-safe-bottom));
+}
+
+.stage {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid var(--jf-border);
+  background: linear-gradient(165deg, #1a1a1e 0%, #101014 55%, #18181c 100%);
+  padding: 28px 12px 18px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.glow {
+  position: absolute;
+  inset: auto 10% -40px;
+  height: 120px;
+  background: radial-gradient(ellipse, rgba(242, 163, 74, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+.diceRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  min-height: 140px;
+  perspective: 900px;
+}
+
+.diceRow[data-count='4'],
+.diceRow[data-count='5'] {
+  gap: 12px;
+}
+
+.diceRow[data-count='4'] .scene,
+.diceRow[data-count='5'] .scene {
+  --die: 58px;
+  --half: 29px;
+}
+
+.scene {
+  width: var(--die);
+  height: var(--die);
+  perspective: 600px;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.15s cubic-bezier(0.18, 0.7, 0.2, 1);
+}
+
+.rolling {
+  transition: transform 1.15s cubic-bezier(0.12, 0.65, 0.15, 1);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #fff8f2, #f0e2d6);
+  border: 1px solid rgba(80, 40, 20, 0.18);
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+}
+
+.pips {
+  width: 78%;
+  height: 78%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4%;
+}
+
+.pip,
+.pipEmpty {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  place-self: center;
+}
+
+.pip {
+  background: radial-gradient(circle at 35% 30%, #5a2a22, #1a0c0a 70%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  max-width: 12px;
+  max-height: 12px;
+}
+
+.pipEmpty {
+  background: transparent;
+}
+
+.face1 {
+  transform: rotateY(0deg) translateZ(var(--half));
+}
+.face2 {
+  transform: rotateX(90deg) translateZ(var(--half));
+}
+.face3 {
+  transform: rotateY(90deg) translateZ(var(--half));
+}
+.face4 {
+  transform: rotateY(-90deg) translateZ(var(--half));
+}
+.face5 {
+  transform: rotateX(-90deg) translateZ(var(--half));
+}
+.face6 {
+  transform: rotateY(180deg) translateZ(var(--half));
+}
+
+.result {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.resultLabel {
+  display: block;
+  font-size: 12px;
+  color: var(--jf-muted);
+  margin-bottom: 2px;
+}
+
+.resultValue {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--jf-accent);
+  letter-spacing: 1px;
+}
+
+.controls {
+  margin-bottom: 14px;
+}
+
+.countRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+.countLabel {
+  font-size: 14px;
+  color: var(--jf-text);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--jf-border);
+  background: var(--jf-card);
+  color: var(--jf-text);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.stepBtn:disabled {
+  opacity: 0.4;
+}
+
+.countValue {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.rollBtn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f34b2f, #c83a26);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  box-shadow: 0 8px 20px rgba(243, 75, 47, 0.28);
+}
+
+.rollBtn:disabled {
+  opacity: 0.65;
+}
+
+.history {
+  border: 1px solid var(--jf-border);
+  background: var(--jf-card);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.historyTitle {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.historyEmpty {
+  font-size: 13px;
+}
+
+.historyList {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--jf-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.historyList li {
+  color: var(--jf-text);
+}

@@ -45,6 +45,11 @@ export default function ProfilePage() {
     history.push('/customs');
   }, []);
 
+  const goGames = useCallback(async () => {
+    if (!(await requireAuth())) return;
+    history.push('/games');
+  }, []);
+
   async function saveProfile() {
     const nickname = draftNickname.trim();
     if (!nickname) {
@@ -140,6 +145,17 @@ export default function ProfilePage() {
         <div className="flex1">
           <div className={styles.menuTitle}>特调</div>
           <div className={`muted ${styles.menuSub}`}>工作台生成的专属配方卡片</div>
+        </div>
+        <span className={`muted ${styles.chevron}`}>›</span>
+      </button>
+
+      <div className="section-label">娱乐</div>
+
+      <button type="button" className={`card row gap-md ${styles.menuEntry}`} onClick={() => void goGames()}>
+        <div className={styles.menuIcon}>玩</div>
+        <div className="flex1">
+          <div className={styles.menuTitle}>小游戏</div>
+          <div className={`muted ${styles.menuSub}`}>你画我猜 / 海龟汤 / 摇骰子</div>
         </div>
         <span className={`muted ${styles.chevron}`}>›</span>
       </button>
